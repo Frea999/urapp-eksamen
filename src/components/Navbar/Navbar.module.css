@@ -25,7 +25,7 @@
   border-radius: 27px;
   font-size: 10px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--nav-text, var(--text));
   --icon-cut: var(--nav);
 }
 

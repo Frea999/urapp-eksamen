@@ -149,9 +149,9 @@ export function isLight(color) {
 
 const floatingEffects = { Bobler: "bubbles", Blade: "leaves", Hjerter: "hearts", Bånd: "ribbons", Kryds: "crosses", Streger: "webs" };
 
-export function makeOwnTheme(design, imageUrl) {
+export function makeOwnTheme(design, imageUrl, imageIsLight = false) {
   return {
-    ...(design.image ? photoColors(design) : ownColors(design)),
+    ...(design.image ? photoColors(design, imageIsLight) : ownColors(design)),
     photo: design.image ? imageUrl || null : null,
     background: design.effect.background,
     particles: floatingEffects[design.effect.name],
@@ -159,9 +159,17 @@ export function makeOwnTheme(design, imageUrl) {
   };
 }
 
-// Med et billede bruges den originale palet (standardfarverne i index.css). Kun accentfarven vælges af brugeren
-function photoColors(design) {
-  return { name: "Eget design", color: originalTheme.color, accent: design.accent, darkText: false, originalPalette: true };
+// Med et billede bruges den originale palet (standardfarverne i index.css). Kun accentfarven vælges af brugeren,
+// og teksten direkte på billedet bliver mørk, hvis billedet er lyst
+function photoColors(design, imageIsLight) {
+  return {
+    name: "Eget design",
+    color: originalTheme.color,
+    accent: design.accent,
+    darkText: false,
+    originalPalette: true,
+    photoLight: imageIsLight,
+  };
 }
 
 function ownColors(design) {
@@ -193,9 +201,9 @@ export function hydrateDesign(saved) {
   return { color: saved.color, accent: saved.accent, effect, animation: saved.animation, image: saved.image || null };
 }
 
-export function themeFromChoice(choice, imageUrl) {
+export function themeFromChoice(choice, imageUrl, imageIsLight) {
   if (!choice) return null;
-  if (choice.own) return makeOwnTheme(hydrateDesign(choice.own), imageUrl);
+  if (choice.own) return makeOwnTheme(hydrateDesign(choice.own), imageUrl, imageIsLight);
   const preset = themes.find((item) => item.name === choice.preset);
   return preset && preset.ready ? preset : null;
 }

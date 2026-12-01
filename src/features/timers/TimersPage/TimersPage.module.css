@@ -244,12 +244,12 @@
   font-size: 54px;
   font-weight: 300;
   line-height: 1.2;
-  color: var(--muted);
+  color: var(--card-muted);
 }
 
 .recentLabel {
   font-size: 16px;
-  color: var(--muted);
+  color: var(--card-muted);
 }
 
 .deleteButton {

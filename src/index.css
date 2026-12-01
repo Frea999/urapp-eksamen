@@ -54,6 +54,14 @@
   --line: #39393d;
 }
 
+/* Lyst billede: kun teksten direkte på billedet bliver mørk. Kort og navigationsbjælke beholder den originale palet */
+.photo-light {
+  --text: #39393d;
+  --muted: #39393d;
+  --line: #39393d;
+  --nav-text: var(--white);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
