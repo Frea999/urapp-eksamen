@@ -1,14 +1,12 @@
 import { Link } from "react-router";
-import { discardUnusedBackground } from "../../../images";
 import styles from "./DetailsPage.module.css";
 import selectedIcon from "../../../assets/icons/selected.svg";
 import animationBubbles from "../../../assets/effects/animation-bubbles.png";
 import { effects, makeOwnTheme } from "../../../themes";
 
-export default function DetailsPage({ design, setDesign, setTheme, activeImage }) {
+export default function DetailsPage({ design, setDesign, setTheme }) {
   function chooseEffect(effect) {
-    discardUnusedBackground(design.image, activeImage);
-    setDesign({ ...design, effect: effect, image: null });
+    setDesign({ ...design, effect: effect });
   }
 
   return (
@@ -31,7 +29,7 @@ export default function DetailsPage({ design, setDesign, setTheme, activeImage }
         {[...effects.slice(1), effects[0]].map((effect) => (
           <button key={effect.name} className={styles.effect} onClick={() => chooseEffect(effect)}>
             {effect.image ? <img src={effect.image} alt={effect.name} /> : <span className={styles.noEffect}>Ingen effekt</span>}
-            {!design.image && design.effect.name === effect.name && <img src={selectedIcon} alt="Valgt" className={styles.check} />}
+            {design.effect.name === effect.name && <img src={selectedIcon} alt="Valgt" className={styles.check} />}
           </button>
         ))}
       </div>

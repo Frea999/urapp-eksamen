@@ -36,14 +36,37 @@ export async function uploadBackground(userId, file) {
   return path;
 }
 
+// Filnavnene er unikke og ændres aldrig, så billedet gemmes i browserens cache og er på plads med det samme næste gang
+const CACHE_NAME = "ur-backgrounds";
+
+async function openCache() {
+  try {
+    return "caches" in window ? await caches.open(CACHE_NAME) : null;
+  } catch {
+    return null;
+  }
+}
+
+function cacheKey(path) {
+  return `${window.location.origin}/__backgrounds/${path}`;
+}
+
 export async function downloadBackground(path) {
+  const cache = await openCache();
+  const cached = cache && (await cache.match(cacheKey(path)));
+  if (cached) return cached.blob();
+
   const { data, error } = await supabase.storage.from(BUCKET).download(path);
   if (error) throw error;
+  if (cache) cache.put(cacheKey(path), new Response(data)).catch(() => {});
   return data;
 }
 
 export async function removeBackground(path) {
-  if (supabase && path) await supabase.storage.from(BUCKET).remove([path]);
+  if (!supabase || !path) return;
+  await supabase.storage.from(BUCKET).remove([path]);
+  const cache = await openCache();
+  if (cache) cache.delete(cacheKey(path));
 }
 
 export function discardUnusedBackground(path, activeImage) {

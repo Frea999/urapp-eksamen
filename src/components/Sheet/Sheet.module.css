@@ -9,8 +9,10 @@
   max-width: 430px;
   padding-top: 16px;
   background-color: var(--bg);
-  background-image: var(--bg-image);
-  background-size: 100% auto;
+  background-image: var(--bg-photo, none), var(--bg-image);
+  background-size: cover, 100% auto;
+  background-position: center, 0 0;
+  background-repeat: no-repeat, repeat;
 }
 
 .sheet {
