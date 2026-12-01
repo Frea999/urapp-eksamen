@@ -147,7 +147,7 @@ export function isLight(color) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 100;
 }
 
-const floatingEffects = { Bobler: "bubbles", Blade: "leaves", Hjerter: "hearts", Bånd: "ribbons", Kryds: "crosses" };
+const floatingEffects = { Bobler: "bubbles", Blade: "leaves", Hjerter: "hearts", Bånd: "ribbons", Kryds: "crosses", Streger: "webs" };
 
 export function makeOwnTheme(design, imageUrl) {
   const light = isLight(design.color);
