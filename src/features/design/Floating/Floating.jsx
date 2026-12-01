@@ -117,11 +117,17 @@ const shapesByKind = Object.fromEntries(Object.entries(kinds).map(([name, kind])
 const GAP = 8;
 const MAX_APP_WIDTH = 430; // skal passe med bredden i Floating.module.css
 
+const MIN_HEIGHT_CHANGE = 150; // mobilbrowserens adresselinje ændrer højden lidt, og det må ikke genstarte animationerne
+
 function useLayerSize() {
   const read = () => ({ width: Math.min(window.innerWidth, MAX_APP_WIDTH), height: window.innerHeight });
   const [size, setSize] = useState(read);
   useEffect(() => {
-    const update = () => setSize(read());
+    const update = () =>
+      setSize((old) => {
+        const next = read();
+        return next.width === old.width && Math.abs(next.height - old.height) < MIN_HEIGHT_CHANGE ? old : next;
+      });
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
@@ -174,8 +180,14 @@ function scatter(kind, width, height) {
   return placed;
 }
 
+// key sørger for, at alle former starter forfra (med deres startfase), når effekten eller animationen skiftes.
+// Ellers genbruger React de kørende elementer, og animationen fortsætter fra den gamle position
 export default function Floating({ kind, still = false }) {
   const frozen = useReducedMotion() || still;
+  return <FloatingLayer key={`${kind}-${frozen}`} kind={kind} frozen={frozen} />;
+}
+
+function FloatingLayer({ kind, frozen }) {
   const { width, height: layerHeight } = useLayerSize();
   const { direction, rotate, flip, blink, slash, height } = kinds[kind];
   const placed = useMemo(
