@@ -150,17 +150,22 @@ export function isLight(color) {
 const floatingEffects = { Bobler: "bubbles", Blade: "leaves", Hjerter: "hearts", Bånd: "ribbons", Kryds: "crosses" };
 
 export function makeOwnTheme(design, imageUrl) {
-  const light = isLight(design.color);
-  if (design.image) return { ...ownColors(design, light), background: imageUrl, cover: true, animation: false };
   return {
-    ...ownColors(design, light),
+    ...(design.image ? photoColors(design) : ownColors(design)),
+    photo: design.image ? imageUrl || null : null,
     background: design.effect.background,
     particles: floatingEffects[design.effect.name],
     animation: Boolean(design.effect.background && design.animation),
   };
 }
 
-function ownColors(design, light) {
+// Med et billede bruges den originale palet (standardfarverne i index.css). Kun accentfarven vælges af brugeren
+function photoColors(design) {
+  return { name: "Eget design", color: originalTheme.color, accent: design.accent, darkText: false, originalPalette: true };
+}
+
+function ownColors(design) {
+  const light = isLight(design.color);
   return {
     name: "Eget design",
     color: design.color,

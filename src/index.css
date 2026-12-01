@@ -74,16 +74,29 @@ body {
   min-height: 100vh;
   padding: 16px 0 110px;
   color: var(--text);
-  background-color: var(--bg);
+  background-color: var(--app-bg, var(--bg));
   background-image: var(--bg-image);
-  background-size: var(--bg-size, 100% auto);
-  background-position: var(--bg-position, 0 0);
+  background-size: 100% auto;
+  background-position: 0 0;
   /* Holder de flydende former (z-index: -1) bag indholdet, men foran baggrunden */
   isolation: isolate;
 }
 
 .animated {
   animation: float 40s linear infinite;
+}
+
+/* Ligger bag .app, så effekten (og de flydende former) vises oven på billedet */
+.photo-layer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 430px);
+  transform: translateX(-50%);
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
 }
 
 @keyframes float {

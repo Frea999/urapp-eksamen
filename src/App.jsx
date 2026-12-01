@@ -33,14 +33,23 @@ const mainTabs = ["/alarmer", "/stopur", "/tidtagninger", "/rediger"];
 
 function themeStyle(theme) {
   if (!theme) return {};
+  const photo = theme.photo && { "--bg-photo": `url("${theme.photo}")`, "--app-bg": "transparent" };
+  if (theme.originalPalette) {
+    return {
+      ...photo,
+      "--bg-image": theme.particles || !theme.background ? "none" : `url("${theme.background}")`,
+      "--accent": theme.accent,
+      "--accent-dark": `color-mix(in srgb, ${theme.accent} 45%, black)`,
+    };
+  }
   return {
     "--bg": theme.color,
     "--bg-image": theme.particles || !theme.background ? "none" : `url("${theme.background}")`,
+    ...photo,
     "--dark": theme.dark,
     "--card": theme.card,
     "--nav": theme.nav,
     "--accent": theme.accent,
-    ...(theme.cover && { "--bg-size": "cover", "--bg-position": "center" }),
     ...(theme.onAccent && { "--on-accent": theme.onAccent }),
     ...(theme.navActive && { "--nav-active": theme.navActive }),
     ...(theme.navActiveText && { "--nav-active-text": theme.navActiveText }),
@@ -84,55 +93,51 @@ function AppContent({ userId }) {
   }
 
   let className = "app";
-  if (theme) className += " themed";
+  if (theme && !theme.originalPalette) className += " themed";
   if (theme && theme.darkText) className += " dark-text";
   const particles = theme ? theme.particles : null;
   if (theme && theme.animation && !particles) className += " animated";
 
   return (
-    <div className={className} style={themeStyle(theme)}>
-      {particles && <Floating kind={particles} still={!theme.animation} />}
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route element={<RequireAuth />}>
-          <Route path="/" element={<Navigate to="/alarmer" />} />
-          <Route path="/alarmer" element={<AlarmsPage alarms={alarms} setAlarms={setAlarms} />} />
-          <Route path="/stopur" element={<StopwatchPage stopwatch={stopwatch} />} />
-          <Route path="/tidtagninger" element={<TimersPage timer={timer} />} />
-          <Route path="/rediger" element={<ThemePage theme={theme} setTheme={setTheme} />} />
-          <Route path="/rediger/farver" element={<ColorsPage design={design} setDesign={setDesign} imageUrl={designImageUrl} activeImage={activeImage} />} />
-          <Route
-            path="/rediger/detaljer"
-            element={
-              <DetailsPage
-                design={design}
-                setDesign={setDesign}
-                setTheme={setTheme}
-                activeImage={activeImage}
-              />
-            }
+    <>
+      {theme && theme.photo && <div className="photo-layer" style={{ backgroundImage: `url("${theme.photo}")` }} aria-hidden="true" />}
+      <div className={className} style={themeStyle(theme)}>
+        {particles && <Floating kind={particles} still={!theme.animation} />}
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/" element={<Navigate to="/alarmer" />} />
+            <Route path="/alarmer" element={<AlarmsPage alarms={alarms} setAlarms={setAlarms} />} />
+            <Route path="/stopur" element={<StopwatchPage stopwatch={stopwatch} />} />
+            <Route path="/tidtagninger" element={<TimersPage timer={timer} />} />
+            <Route path="/rediger" element={<ThemePage theme={theme} setTheme={setTheme} />} />
+            <Route path="/rediger/farver" element={<ColorsPage design={design} setDesign={setDesign} imageUrl={designImageUrl} activeImage={activeImage} />} />
+            <Route
+              path="/rediger/detaljer"
+              element={<DetailsPage design={design} setDesign={setDesign} setTheme={setTheme} />}
+            />
+          </Route>
+        </Routes>
+        {user && <Navbar />}
+        {user && mainTabs.includes(location.pathname) && <ProfileButton onSignOut={signOut} />}
+
+        {alarmRinger.ringing && (
+          <RingOverlay
+            title={pad(alarmRinger.ringing.hour) + "." + pad(alarmRinger.ringing.minute)}
+            text={alarmRinger.ringing.description}
+            onStop={alarmRinger.stop}
+            onSnooze={alarmRinger.ringing.snooze ? alarmRinger.snooze : undefined}
           />
-        </Route>
-      </Routes>
-      {user && <Navbar />}
-      {user && mainTabs.includes(location.pathname) && <ProfileButton onSignOut={signOut} />}
+        )}
 
-      {alarmRinger.ringing && (
-        <RingOverlay
-          title={pad(alarmRinger.ringing.hour) + "." + pad(alarmRinger.ringing.minute)}
-          text={alarmRinger.ringing.description}
-          onStop={alarmRinger.stop}
-          onSnooze={alarmRinger.ringing.snooze ? alarmRinger.snooze : undefined}
-        />
-      )}
-
-      {!alarmRinger.ringing && timer.status === "done" && location.pathname !== "/tidtagninger" && (
-        <RingOverlay
-          title={formatClock(Math.round(timer.totalMs / 1000))}
-          text={timer.description + " færdig"}
-          onStop={timer.cancel}
-        />
-      )}
-    </div>
+        {!alarmRinger.ringing && timer.status === "done" && location.pathname !== "/tidtagninger" && (
+          <RingOverlay
+            title={formatClock(Math.round(timer.totalMs / 1000))}
+            text={timer.description + " færdig"}
+            onStop={timer.cancel}
+          />
+        )}
+      </div>
+    </>
   );
 }
