@@ -3,7 +3,12 @@ import useStoredState from "./useStoredState";
 import { startRinging } from "../sound";
 
 export default function useTimer(userId) {
-  const [pick, setPick] = useState({ h: 0, m: 6, s: 0 });
+  const [lastUsed, setLastUsed] = useStoredState(`ur-last-timer-${userId}`, 60);
+  const [pick, setPick] = useState(() => ({
+    h: Math.floor(lastUsed / 3600),
+    m: Math.floor(lastUsed / 60) % 60,
+    s: lastUsed % 60,
+  }));
   const [description, setDescription] = useState("Tidtagning");
   const [sound, setSound] = useState("Klaver");
   const [recent, setRecent] = useStoredState(`ur-recent-${userId}`, []);
@@ -44,6 +49,7 @@ export default function useTimer(userId) {
     setLeftMs(seconds * 1000);
     setEndAt(Date.now() + seconds * 1000);
     setStatus("running");
+    setLastUsed(seconds);
     setRecent((list) => (list.includes(seconds) ? list : [seconds, ...list].slice(0, 10)));
   }
 
