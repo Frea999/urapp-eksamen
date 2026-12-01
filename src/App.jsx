@@ -19,7 +19,6 @@ import useAlarmRinger from "./hooks/useAlarmRinger";
 import { formatClock, pad } from "./utils";
 import { removeBackground } from "./images";
 import useImageUrl from "./hooks/useImageUrl";
-import useImageBrightness from "./hooks/useImageBrightness";
 import useActiveUserId from "./hooks/useActiveUserId";
 import { effects, hydrateDesign, serializeDesign, themeFromChoice } from "./themes";
 
@@ -76,10 +75,7 @@ function AppContent({ userId }) {
   const [settings, setSettings] = useStoredState(`ur-settings-${userId}`, startSettings);
   const activeImage = settings.theme && settings.theme.own ? settings.theme.own.image : null;
   const design = hydrateDesign(settings.design);
-  const activeImageUrl = useImageUrl(activeImage);
-  const activeImageLight = useImageBrightness(activeImageUrl);
-  // Billedet vises først, når lysstyrken er målt, så teksten har den rigtige farve fra start
-  const theme = themeFromChoice(settings.theme, activeImageLight === null ? null : activeImageUrl, activeImageLight);
+  const theme = themeFromChoice(settings.theme, useImageUrl(activeImage));
   const designImageUrl = useImageUrl(design.image);
 
   function setDesign(newDesign) {
@@ -99,7 +95,7 @@ function AppContent({ userId }) {
   let className = "app";
   if (theme && !theme.originalPalette) className += " themed";
   if (theme && theme.darkText) className += " dark-text";
-  if (theme && theme.photoLight) className += " photo-light";
+  if (theme && theme.originalPalette) className += " photo-text";
   const particles = theme ? theme.particles : null;
   if (theme && theme.animation && !particles) className += " animated";
 

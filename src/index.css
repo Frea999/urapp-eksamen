@@ -54,8 +54,8 @@
   --line: #39393d;
 }
 
-/* Lyst billede: kun teksten direkte på billedet bliver mørk. Kort og navigationsbjælke beholder den originale palet */
-.photo-light {
+/* Med et billede som baggrund er teksten direkte på billedet #39393d. Alt med fast baggrund (kort, navigationsbjælke) beholder den originale palet */
+.photo-text {
   --text: #39393d;
   --muted: #39393d;
   --line: #39393d;
