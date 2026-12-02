@@ -6,7 +6,7 @@ import Toggle from "../../../components/Toggle/Toggle";
 import styles from "./AlarmSheet.module.css";
 import chevronIcon from "../../../assets/icons/chevron.svg";
 import { dayLetters } from "../../../utils";
-import { previewSound, soundNames } from "../../../sound";
+import SoundList from "../../../components/SoundList/SoundList";
 
 export default function AlarmSheet({ title, alarm, onSave, onClose }) {
   const [hour, setHour] = useState(alarm ? alarm.hour : 10);
@@ -107,16 +107,7 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
       )}
 
       {openList === "sound" && (
-        <OptionList
-          title="Lyd"
-          options={soundNames}
-          selected={sound}
-          onSelect={(option) => {
-            setSound(option);
-            previewSound(option);
-          }}
-          onClose={() => setOpenList(null)}
-        />
+        <SoundList selected={sound} onSelect={setSound} onClose={() => setOpenList(null)} />
       )}
 
       {openList === "snooze" && (
