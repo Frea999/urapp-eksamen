@@ -70,3 +70,19 @@
     transform: translateX(-12px) scale(0.5);
   }
 }
+
+/* Med et billede som baggrund er titel, tider og skillelinjer altid i billedets tekstfarve, uanset on/off */
+:global(.photo-text) .list {
+  border-top-color: var(--photo-text, #39393d);
+}
+
+:global(.photo-text) .row,
+:global(.photo-text) .rowSmall {
+  border-bottom-color: var(--photo-text, #39393d);
+}
+
+:global(.photo-text) .clock,
+:global(.photo-text) .clockOn,
+:global(.photo-text) .description {
+  color: var(--photo-text, #39393d);
+}

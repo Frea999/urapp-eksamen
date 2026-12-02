@@ -56,10 +56,14 @@
 
 /* Med et billede som baggrund er teksten direkte på billedet #39393d. Alt med fast baggrund (kort, navigationsbjælke) beholder den originale palet */
 .photo-text {
-  --text: #39393d;
-  --muted: #39393d;
-  --line: #39393d;
+  --text: var(--photo-text, #39393d);
+  --muted: var(--photo-text, #39393d);
+  --line: var(--photo-text, #39393d);
   --nav-text: var(--white);
+}
+
+.photo-text .page-title {
+  color: var(--photo-text, #39393d);
 }
 
 * {

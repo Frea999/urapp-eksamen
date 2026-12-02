@@ -43,6 +43,14 @@
   font-size: 15px;
 }
 
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 17px;
+}
+
 .photo {
   width: 100%;
   height: 100%;
