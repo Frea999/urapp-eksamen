@@ -100,6 +100,7 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
           title="Alarmbeskrivelse"
           options={["Alarm", "Arbejde", "Træning", "Påmindelse"]}
           selected={description}
+          customPlaceholder="Skriv din egen"
           onSelect={setDescription}
           onClose={() => setOpenList(null)}
         />

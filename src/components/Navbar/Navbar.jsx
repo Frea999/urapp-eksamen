@@ -1,4 +1,6 @@
-import { NavLink } from "react-router";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import styles from "./Navbar.module.css";
 
 function AlarmIcon() {
@@ -59,28 +61,94 @@ function EditIcon() {
   );
 }
 
+const Pill = motion.div;
+const Inner = motion.div;
+
+const tabs = [
+  { to: "/alarmer", label: "Alarmer", icon: <AlarmIcon /> },
+  { to: "/stopur", label: "Stopur", icon: <StopwatchIcon /> },
+  { to: "/tidtagninger", label: "Tidtagninger", icon: <TimerIcon /> },
+  { to: "/rediger", label: "Rediger", icon: <EditIcon /> },
+];
+
+function slideTransition(reduce) {
+  return reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34, mass: 0.8 };
+}
+
 export default function Navbar() {
+  const trackRef = useRef(null);
+  const placed = useRef(false);
+  const [width, setWidth] = useState(0);
+  const x = useMotionValue(0);
+  const innerX = useTransform(x, (value) => -value);
+  const reduce = useReducedMotion();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const active = tabs.findIndex((tab) => pathname === tab.to || pathname.startsWith(tab.to + "/"));
+  const slot = width / tabs.length;
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    const measure = () => setWidth(track.getBoundingClientRect().width);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!slot || active < 0) return;
+    const target = active * slot;
+    if (!placed.current) {
+      x.set(target);
+      placed.current = true;
+      return;
+    }
+    const controls = animate(x, target, slideTransition(reduce));
+    return () => controls.stop();
+  }, [active, slot, x, reduce]);
+
+  function handleDragEnd(_, info) {
+    const projected = x.get() + info.velocity.x * 0.15;
+    const index = Math.min(tabs.length - 1, Math.max(0, Math.round(projected / slot)));
+    if (index === active) animate(x, active * slot, slideTransition(reduce));
+    else navigate(tabs[index].to);
+  }
+
   return (
     <nav className={styles.navbar}>
-      <NavLink to="/alarmer" className={({ isActive }) => (isActive ? styles.active : styles.link)}>
-        <AlarmIcon />
-        Alarmer
-      </NavLink>
+      <div className={styles.track} ref={trackRef}>
+        {tabs.map((tab) => (
+          <NavLink key={tab.to} to={tab.to} className={styles.link}>
+            {tab.icon}
+            {tab.label}
+          </NavLink>
+        ))}
 
-      <NavLink to="/stopur" className={({ isActive }) => (isActive ? styles.active : styles.link)}>
-        <StopwatchIcon />
-        Stopur
-      </NavLink>
-
-      <NavLink to="/tidtagninger" className={({ isActive }) => (isActive ? styles.active : styles.link)}>
-        <TimerIcon />
-        Tidtagninger
-      </NavLink>
-
-      <NavLink to="/rediger" className={({ isActive }) => (isActive ? styles.active : styles.link)}>
-        <EditIcon />
-        Rediger
-      </NavLink>
+        {slot > 0 && (
+          <Pill
+            className={styles.pill}
+            style={{ x, width: slot }}
+            animate={{ opacity: active >= 0 ? 1 : 0 }}
+            drag="x"
+            dragConstraints={{ left: 0, right: slot * (tabs.length - 1) }}
+            dragElastic={0}
+            dragMomentum={false}
+            onDragEnd={handleDragEnd}
+            aria-hidden="true"
+          >
+            <Inner className={styles.inner} style={{ x: innerX, width }}>
+              {tabs.map((tab) => (
+                <span key={tab.to} className={styles.activeLink}>
+                  {tab.icon}
+                  {tab.label}
+                </span>
+              ))}
+            </Inner>
+          </Pill>
+        )}
+      </div>
     </nav>
   );
 }
