@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Toggle from "../../../components/Toggle/Toggle";
 import AlarmSheet from "../AlarmSheet/AlarmSheet";
@@ -10,16 +10,31 @@ import { pad, repeatLabel } from "../../../utils";
 
 const MotionDiv = motion.div;
 
-export default function AlarmsPage({ alarms, setAlarms }) {
+function minutesLeft(until, now) {
+  return Math.max(1, Math.ceil((until - now) / 60000));
+}
+
+export default function AlarmsPage({ alarms, setAlarms, snoozed = [], cancelSnooze }) {
   const [editMode, setEditMode] = useState(false);
   const [showNewAlarm, setShowNewAlarm] = useState(false);
   const [alarmToEdit, setAlarmToEdit] = useState(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  // Opdaterer nedtællingen til snooze hvert sekund
+  useEffect(() => {
+    if (snoozed.length === 0) return;
+    const interval = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(interval);
+  }, [snoozed.length]);
 
   function toggleAlarm(id) {
-    setAlarms(alarms.map((alarm) => (alarm.id === id ? { ...alarm, on: !alarm.on } : alarm)));
+    const alarm = alarms.find((a) => a.id === id);
+    if (alarm && alarm.on) cancelSnooze(id);
+    setAlarms(alarms.map((a) => (a.id === id ? { ...a, on: !a.on } : a)));
   }
 
   function deleteAlarm(id) {
+    cancelSnooze(id);
     setAlarms(alarms.filter((alarm) => alarm.id !== id));
   }
 
@@ -52,6 +67,30 @@ export default function AlarmsPage({ alarms, setAlarms }) {
       </div>
 
       <h1 className="page-title">Alarmer</h1>
+
+      {snoozed.length > 0 && (
+        <div className={styles.snoozeList}>
+          {snoozed.map((item) => {
+            const at = new Date(item.until);
+            return (
+              <div key={item.alarm.id} className={styles.snooze}>
+                <div className={styles.snoozeText}>
+                  <span className={styles.snoozeTitle}>
+                    Snooze · ringer igen kl. {pad(at.getHours())}.{pad(at.getMinutes())}
+                  </span>
+                  <span className={styles.description}>
+                    om {minutesLeft(item.until, now)} min.
+                    {item.alarm.description && " · " + item.alarm.description}
+                  </span>
+                </div>
+                <button className={`pill-button ${styles.snoozeStop}`} onClick={() => cancelSnooze(item.alarm.id)}>
+                  Stop
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <div className={styles.list}>
         <AnimatePresence initial={false}>

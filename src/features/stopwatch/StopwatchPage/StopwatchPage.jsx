@@ -43,11 +43,6 @@ export default function StopwatchPage({ stopwatch }) {
           </span>
         </button>
 
-        <div className={styles.dots}>
-          <span className={styles.dotWhite}></span>
-          <span className={styles.dot}></span>
-        </div>
-
         <button
           className={`round-button ${running ? "red" : "green"} ${styles.button}`}
           onClick={running ? stopwatch.stop : stopwatch.start}
