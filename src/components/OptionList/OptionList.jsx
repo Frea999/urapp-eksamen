@@ -35,7 +35,7 @@ export default function OptionList({
               </button>
               {removable.includes(option) && (
                 <button className={styles.remove} onClick={() => onRemove(option)} aria-label={`Slet ${option}`}>
-                  –
+                  ×
                 </button>
               )}
             </div>
