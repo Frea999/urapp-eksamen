@@ -69,7 +69,7 @@ export default function App() {
 function AppContent({ userId }) {
   const [alarms, setAlarms] = useStoredState(`ur-alarms-${userId}`, startAlarms);
   useCustomSoundLoader();
-  const alarmRinger = useAlarmRinger(alarms, setAlarms);
+  const alarmRinger = useAlarmRinger(alarms, setAlarms, userId);
   const timer = useTimer(userId);
   const stopwatch = useStopwatch();
   const location = useLocation();
@@ -111,7 +111,12 @@ function AppContent({ userId }) {
           <Route path="/login" element={<LoginPage />} />
           <Route element={<RequireAuth />}>
             <Route path="/" element={<Navigate to="/alarmer" />} />
-            <Route path="/alarmer" element={<AlarmsPage alarms={alarms} setAlarms={setAlarms} />} />
+            <Route path="/alarmer" element={<AlarmsPage
+                  alarms={alarms}
+                  setAlarms={setAlarms}
+                  snoozed={alarmRinger.snoozed}
+                  cancelSnooze={alarmRinger.cancelSnooze}
+                />} />
             <Route path="/stopur" element={<StopwatchPage stopwatch={stopwatch} />} />
             <Route path="/tidtagninger" element={<TimersPage timer={timer} />} />
             <Route path="/rediger" element={<ThemePage theme={theme} setTheme={setTheme} />} />

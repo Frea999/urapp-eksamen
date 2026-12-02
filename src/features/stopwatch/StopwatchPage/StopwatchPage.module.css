@@ -47,23 +47,6 @@
   }
 }
 
-.dots {
-  display: flex;
-  gap: 9px;
-}
-
-.dot,
-.dotWhite {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #777777;
-}
-
-.dotWhite {
-  background-color: white;
-}
-
 .laps {
   margin: 16px 15px 0;
   border-top: 1px solid var(--line);

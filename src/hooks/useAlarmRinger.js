@@ -1,17 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { startRinging } from "../sound";
+import useStoredState from "./useStoredState";
 import { weekdayIndex } from "../utils";
 
-export default function useAlarmRinger(alarms, setAlarms) {
+export default function useAlarmRinger(alarms, setAlarms, userId) {
   const [ringing, setRinging] = useState(null);
   const alarmsRef = useRef(alarms);
-  const snoozed = useRef([]);
+  // Snoozede alarmer gemmes, så de kan ses, stoppes og overlever en genindlæsning
+  const [snoozed, setSnoozed] = useStoredState(`ur-snoozed-${userId}`, []);
+  const snoozedRef = useRef(snoozed);
   const fired = useRef({});
   const stopRing = useRef(null);
 
   useEffect(() => {
     alarmsRef.current = alarms;
   }, [alarms]);
+
+  useEffect(() => {
+    snoozedRef.current = snoozed;
+  }, [snoozed]);
 
   useEffect(() => {
     function ring(alarm) {
@@ -23,9 +30,10 @@ export default function useAlarmRinger(alarms, setAlarms) {
     const interval = setInterval(() => {
       const now = new Date();
 
-      const due = snoozed.current.find((item) => item.until <= now.getTime());
+      const due = snoozedRef.current.find((item) => item.until <= now.getTime());
       if (due) {
-        snoozed.current = snoozed.current.filter((item) => item !== due);
+        snoozedRef.current = snoozedRef.current.filter((item) => item !== due);
+        setSnoozed(snoozedRef.current);
         ring(due.alarm);
         return;
       }
@@ -50,7 +58,7 @@ export default function useAlarmRinger(alarms, setAlarms) {
       clearInterval(interval);
       if (stopRing.current) stopRing.current();
     };
-  }, [setAlarms]);
+  }, [setAlarms, setSnoozed]);
 
   function stop() {
     if (stopRing.current) stopRing.current();
@@ -60,10 +68,15 @@ export default function useAlarmRinger(alarms, setAlarms) {
 
   function snooze() {
     if (ringing) {
-      snoozed.current.push({ alarm: ringing, until: Date.now() + ringing.snoozeTime * 60000 });
+      const item = { alarm: ringing, until: Date.now() + ringing.snoozeTime * 60000 };
+      setSnoozed((list) => [...list.filter((other) => other.alarm.id !== ringing.id), item]);
     }
     stop();
   }
 
-  return { ringing, stop, snooze };
+  function cancelSnooze(alarmId) {
+    setSnoozed((list) => list.filter((item) => item.alarm.id !== alarmId));
+  }
+
+  return { ringing, stop, snooze, snoozed, cancelSnooze };
 }
