@@ -20,6 +20,7 @@ import { formatClock, pad } from "./utils";
 import { removeBackground } from "./images";
 import useImageUrl from "./hooks/useImageUrl";
 import useActiveUserId from "./hooks/useActiveUserId";
+import useCustomSoundLoader from "./hooks/useCustomSoundLoader";
 import { effects, hydrateDesign, serializeDesign, themeFromChoice } from "./themes";
 
 const startAlarms = [];
@@ -38,6 +39,7 @@ function themeStyle(theme) {
     return {
       ...photo,
       "--bg-image": theme.particles || !theme.background ? "none" : `url("${theme.background}")`,
+      "--photo-text": theme.photoText,
       "--accent": theme.accent,
       "--accent-dark": `color-mix(in srgb, ${theme.accent} 45%, black)`,
     };
@@ -66,6 +68,7 @@ export default function App() {
 
 function AppContent({ userId }) {
   const [alarms, setAlarms] = useStoredState(`ur-alarms-${userId}`, startAlarms);
+  useCustomSoundLoader();
   const alarmRinger = useAlarmRinger(alarms, setAlarms, userId);
   const timer = useTimer(userId);
   const stopwatch = useStopwatch();

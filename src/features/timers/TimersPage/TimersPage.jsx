@@ -8,7 +8,7 @@ import playIcon from "../../../assets/icons/play.svg";
 import playSmallIcon from "../../../assets/icons/play-small.svg";
 import chevronIcon from "../../../assets/icons/chevron.svg";
 import { describeDuration, formatClock, formatDayTime, formatRecent } from "../../../utils";
-import { previewSound, soundNames } from "../../../sound";
+import SoundList from "../../../components/SoundList/SoundList";
 
 const RADIUS = 140;
 const CIRCLE = 2 * Math.PI * RADIUS;
@@ -209,22 +209,14 @@ export default function TimersPage({ timer }) {
           title="Timerbeskrivelse"
           options={["Tidtagning", "Madlavning", "Pause", "Træning"]}
           selected={timer.description}
+          customPlaceholder="Skriv din egen"
           onSelect={timer.setDescription}
           onClose={() => setOpenList(null)}
         />
       )}
 
       {openList === "sound" && (
-        <OptionList
-          title="Lyd"
-          options={soundNames}
-          selected={timer.sound}
-          onSelect={(sound) => {
-            timer.setSound(sound);
-            previewSound(sound);
-          }}
-          onClose={() => setOpenList(null)}
-        />
+        <SoundList selected={timer.sound} onSelect={timer.setSound} onClose={() => setOpenList(null)} />
       )}
     </main>
   );

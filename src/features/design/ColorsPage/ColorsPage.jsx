@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../../../hooks/useAuth";
 import { discardUnusedBackground, uploadBackground } from "../../../images";
+import Toggle from "../../../components/Toggle/Toggle";
 import ColorSheet from "../ColorSheet/ColorSheet";
 import styles from "./ColorsPage.module.css";
 import closeIcon from "../../../assets/icons/close.svg";
@@ -92,6 +93,12 @@ export default function ColorsPage({ design, setDesign, imageUrl, activeImage })
           <input className={styles.fileInput} type="file" accept="image/*" disabled={uploading} onChange={chooseFile} />
         </label>
       </div>
+      {design.image && (
+        <div className={styles.toggleRow}>
+          <p>Lys tekst på billedet</p>
+          <Toggle on={design.lightText} onClick={() => setDesign({ ...design, lightText: !design.lightText })} />
+        </div>
+      )}
       {error && <p className={styles.error}>{error}</p>}
 
       <h1>Accent farve</h1>

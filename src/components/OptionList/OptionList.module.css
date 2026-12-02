@@ -8,6 +8,8 @@
 
 .option,
 .selected {
+  display: flex;
+  align-items: center;
   height: 54px;
   padding: 0 16px;
   border-bottom: 1px solid var(--line);
@@ -15,7 +17,63 @@
   text-align: left;
 }
 
+.pick {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  text-align: left;
+}
+
+.remove {
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  opacity: 0.6;
+}
+
 .selected {
   border-radius: 14px;
   background-color: var(--selected);
+}
+
+.custom,
+.customSelected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 16px;
+}
+
+.customSelected {
+  border-radius: 14px;
+  background-color: var(--selected);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+}
+
+.input::placeholder {
+  color: var(--card-muted);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.use {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.use:disabled {
+  opacity: 0.4;
 }

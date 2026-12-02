@@ -136,7 +136,7 @@ export default function AlarmsPage({ alarms, setAlarms, snoozed = [], cancelSnoo
 
       {alarmToEdit && (
         <AlarmSheet
-          title="Søvn | Vågn op"
+          title="Alarm"
           alarm={alarmToEdit}
           onSave={saveAlarm}
           onClose={() => setAlarmToEdit(null)}

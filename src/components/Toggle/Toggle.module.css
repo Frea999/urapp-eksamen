@@ -1,15 +1,16 @@
-.toggle,
-.toggleOn {
+.toggle {
   position: relative;
   flex-shrink: 0;
   width: 63px;
   height: 28px;
+  overflow: hidden;
   border-radius: 14px;
   background-color: #39393d;
-  transition: background-color 0.2s;
 }
 
-.toggleOn {
+.fill {
+  position: absolute;
+  inset: 0;
   background-color: var(--green);
 }
 
@@ -21,9 +22,9 @@
   height: 24px;
   border-radius: 13px;
   background-color: white;
-  transition: left 0.2s;
+  cursor: grab;
 }
 
-.toggleOn .thumb {
-  left: 24px;
+.thumb:active {
+  cursor: grabbing;
 }
