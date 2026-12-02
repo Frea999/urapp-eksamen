@@ -20,6 +20,7 @@ import { formatClock, pad } from "./utils";
 import { removeBackground } from "./images";
 import useImageUrl from "./hooks/useImageUrl";
 import useActiveUserId from "./hooks/useActiveUserId";
+import useCustomSoundLoader from "./hooks/useCustomSoundLoader";
 import { effects, hydrateDesign, serializeDesign, themeFromChoice } from "./themes";
 
 const startAlarms = [];
@@ -67,6 +68,7 @@ export default function App() {
 
 function AppContent({ userId }) {
   const [alarms, setAlarms] = useStoredState(`ur-alarms-${userId}`, startAlarms);
+  useCustomSoundLoader();
   const alarmRinger = useAlarmRinger(alarms, setAlarms);
   const timer = useTimer(userId);
   const stopwatch = useStopwatch();
