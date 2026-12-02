@@ -159,9 +159,16 @@ export function makeOwnTheme(design, imageUrl) {
   };
 }
 
-// Med et billede bruges den originale palet (standardfarverne i index.css). Kun accentfarven vælges af brugeren
+// Med et billede bruges den originale palet (standardfarverne i index.css). Brugeren vælger kun accentfarven og om teksten på billedet er mørk eller lys
 function photoColors(design) {
-  return { name: "Eget design", color: originalTheme.color, accent: design.accent, darkText: false, originalPalette: true };
+  return {
+    name: "Eget design",
+    color: originalTheme.color,
+    accent: design.accent,
+    darkText: false,
+    originalPalette: true,
+    photoText: design.lightText ? "#f7f7f7" : "#39393d",
+  };
 }
 
 function ownColors(design) {
@@ -185,12 +192,13 @@ export function serializeDesign(design) {
     effect: design.effect.name,
     animation: design.animation,
     image: design.image || null,
+    lightText: Boolean(design.lightText),
   };
 }
 
 export function hydrateDesign(saved) {
   const effect = effects.find((item) => item.name === saved.effect) || effects[0];
-  return { color: saved.color, accent: saved.accent, effect, animation: saved.animation, image: saved.image || null };
+  return { color: saved.color, accent: saved.accent, effect, animation: saved.animation, image: saved.image || null, lightText: Boolean(saved.lightText) };
 }
 
 export function themeFromChoice(choice, imageUrl) {

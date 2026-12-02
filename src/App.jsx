@@ -38,6 +38,7 @@ function themeStyle(theme) {
     return {
       ...photo,
       "--bg-image": theme.particles || !theme.background ? "none" : `url("${theme.background}")`,
+      "--photo-text": theme.photoText,
       "--accent": theme.accent,
       "--accent-dark": `color-mix(in srgb, ${theme.accent} 45%, black)`,
     };
