@@ -209,6 +209,7 @@ export default function TimersPage({ timer }) {
           title="Timerbeskrivelse"
           options={["Tidtagning", "Madlavning", "Pause", "Træning"]}
           selected={timer.description}
+          customPlaceholder="Skriv din egen"
           onSelect={timer.setDescription}
           onClose={() => setOpenList(null)}
         />

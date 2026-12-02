@@ -3,8 +3,6 @@
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  justify-content: center;
   width: 360px;
   max-width: calc(100% - 32px);
   padding: 4px;
@@ -13,14 +11,19 @@
   background-color: var(--nav);
 }
 
-.link,
-.active {
+.track {
+  position: relative;
   display: flex;
+}
+
+.link,
+.activeLink {
+  display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  width: 84px;
   height: 53px;
   border-radius: 27px;
   font-size: 10px;
@@ -29,9 +32,33 @@
   --icon-cut: var(--nav);
 }
 
-.active {
-  width: 100px;
+/* Markeringen ligger over linkene og viser en kopi af dem i aktiv farve, så ikoner og tekst skifter farve mens den glider */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 53px;
+  overflow: hidden;
+  border-radius: 27px;
   background-color: var(--nav-active);
+  cursor: grab;
+  user-select: none;
+}
+
+.pill:active {
+  cursor: grabbing;
+}
+
+.inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: 100%;
+  pointer-events: none;
+}
+
+.activeLink {
   color: var(--nav-active-text, var(--accent));
   --icon-cut: var(--nav-active);
 }
