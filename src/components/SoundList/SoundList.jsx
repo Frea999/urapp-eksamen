@@ -13,7 +13,7 @@ export default function SoundList({ selected, onSelect, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function upload(event) {
+  async function upload(event, pick) {
     const file = event.target.files[0];
     event.target.value = "";
     if (!file || !user) return;
@@ -22,7 +22,7 @@ export default function SoundList({ selected, onSelect, onClose }) {
     setBusy(true);
     try {
       const name = await uploadSound(user.id, file);
-      onSelect(name);
+      pick(name);
       previewSound(name);
     } catch (e) {
       setError(e.message);
@@ -36,8 +36,10 @@ export default function SoundList({ selected, onSelect, onClose }) {
     try {
       await deleteSound(name);
       if (name === selected) onSelect("Ingen");
+      return true;
     } catch (e) {
       setError(e.message);
+      return false;
     }
   }
 
@@ -46,22 +48,20 @@ export default function SoundList({ selected, onSelect, onClose }) {
       title="Lyd"
       options={names}
       selected={selected}
-      onSelect={(name) => {
-        onSelect(name);
-        previewSound(name);
-      }}
+      onSelect={onSelect}
+      onPick={previewSound}
       removable={customNames}
       onRemove={remove}
       onClose={onClose}
-      footer={
+      footer={(pick) => (
         <div className={styles.upload}>
-          <input ref={input} type="file" accept="audio/*" hidden onChange={upload} />
+          <input ref={input} type="file" accept="audio/*" hidden onChange={(event) => upload(event, pick)} />
           <button className={styles.button} onClick={() => input.current.click()} disabled={busy}>
             {busy ? "Uploader…" : "Upload egen lyd"}
           </button>
           {error && <p className={styles.error}>{error}</p>}
         </div>
-      }
+      )}
     />
   );
 }
