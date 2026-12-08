@@ -9,8 +9,8 @@ import { dayLetters } from "../../../utils";
 import SoundList from "../../../components/SoundList/SoundList";
 
 export default function AlarmSheet({ title, alarm, onSave, onClose }) {
-  const [hour, setHour] = useState(alarm ? alarm.hour : 10);
-  const [minute, setMinute] = useState(alarm ? alarm.minute : 17);
+  const [hour, setHour] = useState(() => (alarm ? alarm.hour : new Date().getHours()));
+  const [minute, setMinute] = useState(() => (alarm ? alarm.minute : new Date().getMinutes()));
   const [description, setDescription] = useState(alarm ? alarm.description : "Alarm");
   const [sound, setSound] = useState(alarm ? alarm.sound : "Ingen");
   const [snooze, setSnooze] = useState(alarm ? alarm.snooze : true);
