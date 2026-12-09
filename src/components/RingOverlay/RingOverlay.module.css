@@ -85,3 +85,19 @@
 .button:active {
   transform: scale(0.92);
 }
+
+.solving {
+  padding-top: 60px;
+  padding-bottom: 40px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 15px;
+}

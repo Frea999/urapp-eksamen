@@ -1,6 +1,26 @@
+import { useState } from "react";
+import MissionChallenge from "../MissionChallenge/MissionChallenge";
+import { missionHint } from "../../missions";
 import styles from "./RingOverlay.module.css";
 
-export default function RingOverlay({ title, text, onStop, onSnooze }) {
+// mission er { type, difficulty, count }. Er den sat, skal opgaven klares, før alarmen kan stoppes
+export default function RingOverlay({ title, text, onStop, onSnooze, mission }) {
+  const [solving, setSolving] = useState(false);
+
+  if (solving) {
+    return (
+      <div className={`${styles.background} ${styles.solving}`} role="alertdialog" aria-label={title}>
+        <div className={styles.content}>
+          <p className={styles.small}>
+            {title} · Klar opgaven for at slukke
+          </p>
+          <MissionChallenge mission={mission} onDone={onStop} />
+        </div>
+        <div></div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.background} role="alertdialog" aria-label={title}>
       <div className={styles.content}>
@@ -11,6 +31,7 @@ export default function RingOverlay({ title, text, onStop, onSnooze }) {
         </div>
         <p className={styles.title}>{title}</p>
         <p className={styles.text}>{text}</p>
+        {mission && <p className={styles.hint}>{missionHint(mission)}</p>}
       </div>
       <div className={styles.buttons}>
         {onSnooze && (
@@ -18,7 +39,7 @@ export default function RingOverlay({ title, text, onStop, onSnooze }) {
             Snooze
           </button>
         )}
-        <button className={`round-button red ${styles.button}`} onClick={onStop}>
+        <button className={`round-button red ${styles.button}`} onClick={mission ? () => setSolving(true) : onStop}>
           Stop
         </button>
       </div>

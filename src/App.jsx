@@ -17,6 +17,7 @@ import useTimer from "./hooks/useTimer";
 import useStopwatch from "./hooks/useStopwatch";
 import useAlarmRinger from "./hooks/useAlarmRinger";
 import { formatClock, pad } from "./utils";
+import { getMission } from "./missions";
 import { removeBackground } from "./images";
 import useImageUrl from "./hooks/useImageUrl";
 import useActiveUserId from "./hooks/useActiveUserId";
@@ -132,10 +133,12 @@ function AppContent({ userId }) {
 
         {alarmRinger.ringing && (
           <RingOverlay
+            key={alarmRinger.ringing.id}
             title={pad(alarmRinger.ringing.hour) + "." + pad(alarmRinger.ringing.minute)}
             text={alarmRinger.ringing.description}
+            mission={getMission(alarmRinger.ringing)}
             onStop={alarmRinger.stop}
-            onSnooze={alarmRinger.ringing.snooze ? alarmRinger.snooze : undefined}
+            onSnooze={alarmRinger.ringing.snooze && !getMission(alarmRinger.ringing) ? alarmRinger.snooze : undefined}
           />
         )}
 

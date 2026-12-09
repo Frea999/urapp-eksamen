@@ -7,6 +7,8 @@ import styles from "./AlarmSheet.module.css";
 import chevronIcon from "../../../assets/icons/chevron.svg";
 import { dayLetters } from "../../../utils";
 import SoundList from "../../../components/SoundList/SoundList";
+import MissionChallenge from "../../../components/MissionChallenge/MissionChallenge";
+import { countLabel, defaultMission, difficulties, getMission, missionCounts, missionTypes } from "../../../missions";
 
 export default function AlarmSheet({ title, alarm, onSave, onClose }) {
   const [hour, setHour] = useState(() => (alarm ? alarm.hour : new Date().getHours()));
@@ -16,7 +18,14 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
   const [snooze, setSnooze] = useState(alarm ? alarm.snooze : true);
   const [snoozeTime, setSnoozeTime] = useState(alarm ? alarm.snoozeTime : 9);
   const [selectedDays, setSelectedDays] = useState(alarm && alarm.days ? alarm.days : []);
+  const [mission, setMission] = useState(getMission(alarm));
   const [openList, setOpenList] = useState(null);
+
+  function chooseMissionType(type) {
+    if (type === "Ingen") setMission(null);
+    else if (mission) setMission({ ...mission, type });
+    else setMission(defaultMission(type));
+  }
 
   function toggleDay(index) {
     if (selectedDays.includes(index)) {
@@ -37,6 +46,7 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
       snooze,
       snoozeTime,
       days: selectedDays,
+      mission,
     });
     onClose();
   }
@@ -84,16 +94,88 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
               {sound} <img src={chevronIcon} alt="" />
             </span>
           </button>
-          <div className={styles.row}>
-            <span>Snooze</span>
-            <Toggle on={snooze} onClick={() => setSnooze(!snooze)} />
-          </div>
-          <button className={styles.row} onClick={() => setOpenList("snooze")}>
-            <span>Varighed af snooze</span>
-            <span className={styles.orange}>{snoozeTime} min.</span>
+          {mission ? (
+            <div className={styles.row}>
+              <span>Snooze</span>
+              <span className={styles.gray}>Slået fra ved opgave</span>
+            </div>
+          ) : (
+            <>
+              <div className={styles.row}>
+                <span>Snooze</span>
+                <Toggle on={snooze} onClick={() => setSnooze(!snooze)} />
+              </div>
+              <button className={styles.row} onClick={() => setOpenList("snooze")}>
+                <span>Varighed af snooze</span>
+                <span className={styles.orange}>{snoozeTime} min.</span>
+              </button>
+            </>
+          )}
+        </div>
+        <div className={styles.card}>
+          <button className={styles.row} onClick={() => setOpenList("mission")}>
+            <span>Opgave for at slukke</span>
+            <span className={styles.gray}>
+              {mission ? mission.type : "Ingen"} <img src={chevronIcon} alt="" />
+            </span>
           </button>
+          {mission && (
+            <>
+              <button className={styles.row} onClick={() => setOpenList("difficulty")}>
+                <span>Sværhedsgrad</span>
+                <span className={styles.orange}>{mission.difficulty}</span>
+              </button>
+              <button className={styles.row} onClick={() => setOpenList("count")}>
+                <span>{countLabel(mission)}</span>
+                <span className={styles.orange}>{mission.count}</span>
+              </button>
+              <button className={styles.row} onClick={() => setOpenList("preview")}>
+                <span className={styles.orange}>Prøv opgaven</span>
+              </button>
+            </>
+          )}
         </div>
       </Sheet>
+
+      {openList === "mission" && (
+        <OptionList
+          title="Opgave for at slukke"
+          options={missionTypes}
+          selected={mission ? mission.type : "Ingen"}
+          onSelect={chooseMissionType}
+          onClose={() => setOpenList(null)}
+        />
+      )}
+
+      {openList === "difficulty" && (
+        <OptionList
+          title="Sværhedsgrad"
+          options={difficulties}
+          selected={mission.difficulty}
+          onSelect={(option) => setMission({ ...mission, difficulty: option })}
+          onClose={() => setOpenList(null)}
+        />
+      )}
+
+      {openList === "count" && (
+        <OptionList
+          title={countLabel(mission)}
+          options={missionCounts.map(String)}
+          selected={String(mission.count)}
+          onSelect={(option) => setMission({ ...mission, count: Number(option) })}
+          onClose={() => setOpenList(null)}
+        />
+      )}
+
+      {openList === "preview" && (
+        <Sheet title="Prøv opgaven" onClose={() => setOpenList(null)}>
+          {(close) => (
+            <div className={styles.preview}>
+              <MissionChallenge mission={mission} onDone={close} />
+            </div>
+          )}
+        </Sheet>
+      )}
 
       {openList === "description" && (
         <OptionList
