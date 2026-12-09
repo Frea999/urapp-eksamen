@@ -20,6 +20,10 @@
   color: var(--white);
 }
 
+:global(.dark-text) .picker {
+  --timer-text: var(--white);
+}
+
 .highlight {
   position: absolute;
   top: 68px;

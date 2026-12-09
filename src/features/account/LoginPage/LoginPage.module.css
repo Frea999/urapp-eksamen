@@ -55,7 +55,7 @@
 }
 
 .switchAction {
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
 }
 
 .error {
