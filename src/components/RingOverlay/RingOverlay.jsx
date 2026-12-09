@@ -3,7 +3,7 @@ import MissionChallenge from "../MissionChallenge/MissionChallenge";
 import { missionHint } from "../../missions";
 import styles from "./RingOverlay.module.css";
 
-// mission er { type, difficulty, count }. Er den sat, skal opgaven klares, før alarmen kan stoppes
+// mission er { type, difficulty, count }. Er den sat, skal opgaven klares, før alarmen kan snoozes
 export default function RingOverlay({ title, text, onStop, onSnooze, mission }) {
   const [solving, setSolving] = useState(false);
 
@@ -12,11 +12,15 @@ export default function RingOverlay({ title, text, onStop, onSnooze, mission }) 
       <div className={`${styles.background} ${styles.solving}`} role="alertdialog" aria-label={title}>
         <div className={styles.content}>
           <p className={styles.small}>
-            {title} · Klar opgaven for at slukke
+            {title} · Klar opgaven for at snooze
           </p>
-          <MissionChallenge mission={mission} onDone={onStop} />
+          <MissionChallenge mission={mission} onDone={onSnooze} />
         </div>
-        <div></div>
+        <div className={styles.buttons}>
+          <button className={`pill-button red ${styles.button}`} onClick={onStop}>
+            Stop
+          </button>
+        </div>
       </div>
     );
   }
@@ -31,15 +35,15 @@ export default function RingOverlay({ title, text, onStop, onSnooze, mission }) 
         </div>
         <p className={styles.title}>{title}</p>
         <p className={styles.text}>{text}</p>
-        {mission && <p className={styles.hint}>{missionHint(mission)}</p>}
+        {mission && onSnooze && <p className={styles.hint}>{missionHint(mission)}</p>}
       </div>
       <div className={styles.buttons}>
         {onSnooze && (
-          <button className={`round-button ${styles.button}`} onClick={onSnooze}>
+          <button className={`round-button ${styles.button}`} onClick={mission ? () => setSolving(true) : onSnooze}>
             Snooze
           </button>
         )}
-        <button className={`round-button red ${styles.button}`} onClick={mission ? () => setSolving(true) : onStop}>
+        <button className={`round-button red ${styles.button}`} onClick={onStop}>
           Stop
         </button>
       </div>

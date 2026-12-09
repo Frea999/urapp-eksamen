@@ -138,7 +138,7 @@ function AppContent({ userId }) {
             text={alarmRinger.ringing.description}
             mission={getMission(alarmRinger.ringing)}
             onStop={alarmRinger.stop}
-            onSnooze={alarmRinger.ringing.snooze && !getMission(alarmRinger.ringing) ? alarmRinger.snooze : undefined}
+            onSnooze={alarmRinger.ringing.snooze ? alarmRinger.snooze : undefined}
           />
         )}
 
