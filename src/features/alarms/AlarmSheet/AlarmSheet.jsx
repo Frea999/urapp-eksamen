@@ -94,52 +94,45 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
               {sound} <img src={chevronIcon} alt="" />
             </span>
           </button>
-          {mission ? (
-            <div className={styles.row}>
-              <span>Snooze</span>
-              <span className={styles.gray}>Slået fra ved opgave</span>
-            </div>
-          ) : (
-            <>
-              <div className={styles.row}>
-                <span>Snooze</span>
-                <Toggle on={snooze} onClick={() => setSnooze(!snooze)} />
-              </div>
-              <button className={styles.row} onClick={() => setOpenList("snooze")}>
-                <span>Varighed af snooze</span>
-                <span className={styles.orange}>{snoozeTime} min.</span>
-              </button>
-            </>
-          )}
-        </div>
-        <div className={styles.card}>
-          <button className={styles.row} onClick={() => setOpenList("mission")}>
-            <span>Opgave for at slukke</span>
-            <span className={styles.gray}>
-              {mission ? mission.type : "Ingen"} <img src={chevronIcon} alt="" />
-            </span>
+          <div className={styles.row}>
+            <span>Snooze</span>
+            <Toggle on={snooze} onClick={() => setSnooze(!snooze)} />
+          </div>
+          <button className={styles.row} onClick={() => setOpenList("snooze")}>
+            <span>Varighed af snooze</span>
+            <span className={styles.orange}>{snoozeTime} min.</span>
           </button>
-          {mission && (
-            <>
-              <button className={styles.row} onClick={() => setOpenList("difficulty")}>
-                <span>Sværhedsgrad</span>
-                <span className={styles.orange}>{mission.difficulty}</span>
-              </button>
-              <button className={styles.row} onClick={() => setOpenList("count")}>
-                <span>{countLabel(mission)}</span>
-                <span className={styles.orange}>{mission.count}</span>
-              </button>
-              <button className={styles.row} onClick={() => setOpenList("preview")}>
-                <span className={styles.orange}>Prøv opgaven</span>
-              </button>
-            </>
-          )}
         </div>
+        {snooze && (
+          <div className={styles.card}>
+            <button className={styles.row} onClick={() => setOpenList("mission")}>
+              <span>Opgave for at snooze</span>
+              <span className={styles.gray}>
+                {mission ? mission.type : "Ingen"} <img src={chevronIcon} alt="" />
+              </span>
+            </button>
+            {mission && (
+              <>
+                <button className={styles.row} onClick={() => setOpenList("difficulty")}>
+                  <span>Sværhedsgrad</span>
+                  <span className={styles.orange}>{mission.difficulty}</span>
+                </button>
+                <button className={styles.row} onClick={() => setOpenList("count")}>
+                  <span>{countLabel(mission)}</span>
+                  <span className={styles.orange}>{mission.count}</span>
+                </button>
+                <button className={styles.row} onClick={() => setOpenList("preview")}>
+                  <span className={styles.orange}>Prøv opgaven</span>
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </Sheet>
 
       {openList === "mission" && (
         <OptionList
-          title="Opgave for at slukke"
+          title="Opgave for at snooze"
           options={missionTypes}
           selected={mission ? mission.type : "Ingen"}
           onSelect={chooseMissionType}
