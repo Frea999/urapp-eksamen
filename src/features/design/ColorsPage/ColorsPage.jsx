@@ -124,6 +124,15 @@ export default function ColorsPage({ design, setDesign, imageUrl, activeImage })
           onClose={() => setPicking(null)}
         />
       )}
+
+      <div className={styles.bottomButton}>
+        <Link to="/rediger" className="circle-button">
+          <img src={closeIcon} alt="Luk" />
+        </Link>
+        <Link to="/rediger/detaljer" className={`pill-button orange-button ${styles.linkButton}`}>
+          Næste
+        </Link>
+      </div>
     </main>
   );
 }

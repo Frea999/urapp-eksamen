@@ -58,7 +58,7 @@ function urlFor(name) {
 const PREVIEW_TIME = 4000;
 let preview = null;
 
-function stopPreview() {
+export function stopPreview() {
   if (!preview) return;
   clearTimeout(preview.timeout);
   preview.audio.pause();

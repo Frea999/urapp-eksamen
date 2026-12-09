@@ -1,5 +1,8 @@
 .page {
-  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 16px 16px;
 }
 
 .page h1 {
@@ -8,6 +11,13 @@
 }
 
 .topBar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottomButton {
+  margin-top: auto;
+  padding-top: 16px;
   display: flex;
   justify-content: space-between;
 }

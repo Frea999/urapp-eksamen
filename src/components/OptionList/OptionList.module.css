@@ -68,12 +68,3 @@
 .input:focus-visible {
   outline: none;
 }
-
-.use {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.use:disabled {
-  opacity: 0.4;
-}

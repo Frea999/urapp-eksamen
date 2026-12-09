@@ -51,6 +51,19 @@ export default function DetailsPage({ design, setDesign, setTheme }) {
           </div>
         </button>
       </div>
+
+      <div className={styles.bottomButton}>
+        <Link to="/rediger/farver" className={`pill-button ${styles.linkButton} ${styles.gray}`}>
+          Tilbage
+        </Link>
+        <Link
+          to="/rediger"
+          className={`pill-button orange-button ${styles.linkButton}`}
+          onClick={() => setTheme(makeOwnTheme(design))}
+        >
+          Gem
+        </Link>
+      </div>
     </main>
   );
 }
