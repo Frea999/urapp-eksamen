@@ -41,7 +41,7 @@ export default function NumberWheel({ value, max, onChange, unit, loop, label })
       const distance = Math.min(Math.abs(i - position), 3);
       child.style.opacity = String(1 - 0.28 * distance);
       child.style.transform = `scale(${1 - 0.15 * distance})`;
-      child.style.color = distance < 0.5 ? "var(--on-accent)" : "";
+      child.style.color = distance < 0.5 ? "var(--timer-text, var(--on-accent))" : "";
       next.add(i);
     }
 

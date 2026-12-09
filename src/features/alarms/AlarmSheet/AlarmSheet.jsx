@@ -7,6 +7,7 @@ import styles from "./AlarmSheet.module.css";
 import chevronIcon from "../../../assets/icons/chevron.svg";
 import { dayLetters } from "../../../utils";
 import SoundList from "../../../components/SoundList/SoundList";
+import { defaultSound } from "../../../sound";
 import MissionChallenge from "../../../components/MissionChallenge/MissionChallenge";
 import { countLabel, defaultMission, difficulties, getMission, missionCounts, missionTypes } from "../../../missions";
 
@@ -14,7 +15,7 @@ export default function AlarmSheet({ title, alarm, onSave, onClose }) {
   const [hour, setHour] = useState(() => (alarm ? alarm.hour : new Date().getHours()));
   const [minute, setMinute] = useState(() => (alarm ? alarm.minute : new Date().getMinutes()));
   const [description, setDescription] = useState(alarm ? alarm.description : "Alarm");
-  const [sound, setSound] = useState(alarm ? alarm.sound : "Ingen");
+  const [sound, setSound] = useState(alarm && alarm.sound !== "Ingen" ? alarm.sound : defaultSound);
   const [snooze, setSnooze] = useState(alarm ? alarm.snooze : true);
   const [snoozeTime, setSnoozeTime] = useState(alarm ? alarm.snoozeTime : 9);
   const [selectedDays, setSelectedDays] = useState(alarm && alarm.days ? alarm.days : []);

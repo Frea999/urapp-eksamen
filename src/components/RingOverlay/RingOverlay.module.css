@@ -35,7 +35,7 @@
 }
 
 .pulse {
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
   animation: ring 0.9s ease-in-out infinite;
   transform-origin: 50% 10%;
 }
@@ -98,6 +98,6 @@
 
 .hint {
   margin-top: 8px;
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
   font-size: 15px;
 }

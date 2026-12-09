@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import OptionList from "../OptionList/OptionList";
 import styles from "./SoundList.module.css";
 import { useAuth } from "../../hooks/useAuth";
-import { previewSound, useCustomSounds, useSoundNames } from "../../sound";
+import { defaultSound, previewSound, useCustomSounds, useSoundNames } from "../../sound";
 import { deleteSound, uploadSound } from "../../customSounds";
 
 export default function SoundList({ selected, onSelect, onClose }) {
@@ -35,7 +35,7 @@ export default function SoundList({ selected, onSelect, onClose }) {
     setError("");
     try {
       await deleteSound(name);
-      if (name === selected) onSelect("Ingen");
+      if (name === selected) onSelect(defaultSound);
       return true;
     } catch (e) {
       setError(e.message);

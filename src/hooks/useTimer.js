@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import useStoredState from "./useStoredState";
-import { startRinging } from "../sound";
+import { startRinging, defaultSound } from "../sound";
 
 export default function useTimer(userId) {
   const [lastUsed, setLastUsed] = useStoredState(`ur-last-timer-${userId}`, 60);
@@ -10,7 +10,7 @@ export default function useTimer(userId) {
     s: lastUsed % 60,
   }));
   const [description, setDescription] = useState("Tidtagning");
-  const [sound, setSound] = useState("Klaver");
+  const [sound, setSound] = useState(defaultSound);
   const [recent, setRecent] = useStoredState(`ur-recent-${userId}`, []);
 
   const [status, setStatus] = useState("idle");

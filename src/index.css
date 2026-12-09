@@ -52,6 +52,8 @@
   --card-text: #39393d;
   --card-muted: #39393d;
   --line: #39393d;
+  --accent-text: var(--dark);
+  --timer-highlight: var(--dark);
 }
 
 /* Med et billede som baggrund er teksten direkte på billedet #39393d. Alt med fast baggrund (kort, navigationsbjælke) beholder den originale palet */

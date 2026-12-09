@@ -117,7 +117,7 @@
 
 .snoozeTitle {
   font-size: 17px;
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
 }
 
 .snoozeStop {

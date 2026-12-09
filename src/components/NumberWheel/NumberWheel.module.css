@@ -54,6 +54,6 @@
   align-items: center;
   height: 34px;
   font-size: 17px;
-  color: var(--on-accent);
+  color: var(--timer-text, var(--on-accent));
   pointer-events: none;
 }

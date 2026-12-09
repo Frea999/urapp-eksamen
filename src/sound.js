@@ -7,6 +7,7 @@ import sun from "./assets/sounds/sun.mp3";
 const files = { Jul: christmas, Skov: forest, Klaver: piano, Sol: sun };
 
 export const builtInSoundNames = Object.keys(files);
+export const defaultSound = "Klaver";
 
 // Brugerens egne lyde: { navn: { id, path, url } }. Gemmes under navnet, ligesom de indbyggede lyde
 let custom = {};
@@ -47,7 +48,7 @@ export function useCustomSounds() {
 
 export function useSoundNames() {
   const sounds = useCustomSounds();
-  return useMemo(() => ["Ingen", ...builtInSoundNames, ...Object.keys(sounds)], [sounds]);
+  return useMemo(() => [...builtInSoundNames, ...Object.keys(sounds)], [sounds]);
 }
 
 function urlFor(name) {
