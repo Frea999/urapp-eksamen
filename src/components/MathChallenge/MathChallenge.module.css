@@ -1,0 +1,100 @@
+.challenge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+}
+
+.dot,
+.dotNow,
+.dotDone {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--line);
+  transition: background-color 0.2s;
+}
+
+.dotNow {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dotDone {
+  background-color: var(--accent);
+}
+
+.problem {
+  margin-top: 8px;
+  font-size: 44px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer {
+  min-width: 160px;
+  padding: 6px 20px;
+  border-radius: 18px;
+  background-color: var(--card);
+  color: var(--card-text);
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.shake {
+  color: var(--red);
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 14px 22px;
+  margin-top: 10px;
+}
+
+.key,
+.erase,
+.ok {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--button);
+  color: var(--white);
+  font-size: 28px;
+  transition: transform 0.12s;
+}
+
+.key:active,
+.erase:active,
+.ok:active {
+  transform: scale(0.9);
+}
+
+.erase {
+  background-color: transparent;
+  color: var(--text);
+}
+
+.ok {
+  background-color: var(--accent);
+  color: var(--on-accent, black);
+}
