@@ -38,7 +38,7 @@ export default function useTimer(userId) {
         setStatus("done");
         stopRing.current = startRinging(sound);
         const seconds = Math.round(totalMs / 1000);
-        setRecent((list) => [seconds, ...list.filter((t) => t !== seconds)].slice(0, 10));
+        setRecent((list) => [seconds, ...list].slice(0, 10));
       }
     }, 100);
     return () => clearInterval(interval);
@@ -52,7 +52,7 @@ export default function useTimer(userId) {
     setEndAt(Date.now() + seconds * 1000);
     setStatus("running");
     setLastUsed(seconds);
-    setRecent((list) => [seconds, ...list.filter((t) => t !== seconds)].slice(0, 10));
+    setRecent((list) => [seconds, ...list].slice(0, 10));
   }
 
   function pause() {
