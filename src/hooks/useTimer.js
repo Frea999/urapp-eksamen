@@ -37,10 +37,12 @@ export default function useTimer(userId) {
         setLeftMs(0);
         setStatus("done");
         stopRing.current = startRinging(sound);
+        const seconds = Math.round(totalMs / 1000);
+        setRecent((list) => [seconds, ...list.filter((t) => t !== seconds)].slice(0, 10));
       }
     }, 100);
     return () => clearInterval(interval);
-  }, [status, endAt, sound]);
+  }, [status, endAt, sound, totalMs, setRecent]);
 
   function start(seconds) {
     if (seconds <= 0) return;

@@ -55,7 +55,7 @@ export default function TimersPage({ timer }) {
     mainClass = "green";
     mainAction = timer.resume;
   } else if (isDone) {
-    mainLabel = "Start";
+    mainLabel = "Gentag";
     mainClass = "green";
     mainAction = () => start(totalMs / 1000);
   }
@@ -130,7 +130,7 @@ export default function TimersPage({ timer }) {
       <div className={styles.buttons}>
         {active ? (
           <button key="cancel" className={`round-button ${styles.button} ${styles.fade}`} onClick={timer.cancel}>
-            Annuller
+            {isDone ? "Stop" : "Annuller"}
           </button>
         ) : (
           <button
