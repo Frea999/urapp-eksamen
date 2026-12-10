@@ -178,9 +178,9 @@ export default function TimersPage({ timer }) {
         <div className={styles.recent}>
           {timer.recent.length > 0 && <h2>Seneste</h2>}
           <AnimatePresence initial={false}>
-            {timer.recent.map((time) => (
+            {timer.recent.map((time, index) => (
               <MotionDiv
-                key={time}
+                key={index}
                 className={styles.recentRow}
                 exit={{ opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0, borderBottomWidth: 0 }}
                 transition={{ duration: 0.25 }}
