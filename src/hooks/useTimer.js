@@ -52,7 +52,7 @@ export default function useTimer(userId) {
     setEndAt(Date.now() + seconds * 1000);
     setStatus("running");
     setLastUsed(seconds);
-    setRecent((list) => (list.includes(seconds) ? list : [seconds, ...list].slice(0, 10)));
+    setRecent((list) => [seconds, ...list.filter((t) => t !== seconds)].slice(0, 10));
   }
 
   function pause() {
